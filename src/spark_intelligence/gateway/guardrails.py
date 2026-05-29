@@ -273,7 +273,7 @@ def _split_text_for_delivery(text: str, *, chunk_size: int, max_chunks: int) -> 
         chunks.append(remaining[:cut].rstrip())
         remaining = remaining[cut:].lstrip()
     if remaining:
-        suffix_note = f"\n\n[content trimmed — chat capped at {max_chunks} parts; ask for the rest or request file delivery]"
+        suffix_note = f"\n\n[content trimmed - chat capped at {max_chunks} parts; ask for the rest or request file delivery]"
         last = chunks[-1]
         keep = chunk_size - len(suffix_note)
         if keep < 0:
