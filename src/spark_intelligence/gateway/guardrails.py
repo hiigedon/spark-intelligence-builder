@@ -24,7 +24,10 @@ def load_channel_security_policy(
     for key, default_value in defaults.items():
         value = configured.get(key, default_value)
         if isinstance(default_value, bool):
-            policy[key] = bool(value)
+            if isinstance(value, str):
+                policy[key] = value.lower() not in ("false", "0", "no", "off", "")
+            else:
+                policy[key] = bool(value)
         elif isinstance(default_value, int):
             policy[key] = int(value)
         else:
